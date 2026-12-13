@@ -4,7 +4,7 @@
             "outputFile": "com.crochet.app-mergeReleaseResources-2:/values-land/values-land.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Pedro Esquea\\.gradle\\caches\\transforms-4\\e2d2d39ae9ac66a5708d5fab39b8a876\\transformed\\appcompat-1.6.1\\res\\values-land\\values-land.xml",
+                    "source": "C:\\Users\\Pedro Esquea\\.gradle\\caches\\8.13\\transforms\\9cf8257eb12d377ef6e78bb2dfa41d23\\transformed\\appcompat-1.6.1\\res\\values-land\\values-land.xml",
                     "from": {
                         "startLines": "2,3,4",
                         "startColumns": "4,4,4",

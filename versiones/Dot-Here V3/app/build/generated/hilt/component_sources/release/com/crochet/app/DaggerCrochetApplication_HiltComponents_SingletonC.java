@@ -474,20 +474,20 @@ public final class DaggerCrochetApplication_HiltComponents_SingletonC {
 
     @IdentifierNameString
     private static final class LazyClassKeyProvider {
-      static String com_crochet_app_ui_vision_VisionViewModel = "com.crochet.app.ui.vision.VisionViewModel";
+      static String com_crochet_app_ui_inventory_InventoryViewModel = "com.crochet.app.ui.inventory.InventoryViewModel";
 
       static String com_crochet_app_ui_products_ProductViewModel = "com.crochet.app.ui.products.ProductViewModel";
 
-      static String com_crochet_app_ui_inventory_InventoryViewModel = "com.crochet.app.ui.inventory.InventoryViewModel";
+      static String com_crochet_app_ui_vision_VisionViewModel = "com.crochet.app.ui.vision.VisionViewModel";
 
       @KeepFieldType
-      VisionViewModel com_crochet_app_ui_vision_VisionViewModel2;
+      InventoryViewModel com_crochet_app_ui_inventory_InventoryViewModel2;
 
       @KeepFieldType
       ProductViewModel com_crochet_app_ui_products_ProductViewModel2;
 
       @KeepFieldType
-      InventoryViewModel com_crochet_app_ui_inventory_InventoryViewModel2;
+      VisionViewModel com_crochet_app_ui_vision_VisionViewModel2;
     }
 
     private static final class SwitchingProvider<T> implements Provider<T> {

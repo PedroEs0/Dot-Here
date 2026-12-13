@@ -75,5 +75,4 @@ sealed class Screen(val route: String) {
         }
     }
     object StitchAnalysisResult : Screen("stitch_analysis_result")
-    object EvaluationTool : Screen("evaluation_tool")
 }

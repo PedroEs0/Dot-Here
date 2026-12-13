@@ -58,14 +58,14 @@ doc.add_paragraph("    1.2.4 Asistente Guiado de Captura de 6 Caras y Visualizad
 doc.add_paragraph("    1.2.5 Motor de Visión Artificial mediante Análisis Espectral de Fourier (V3)")
 doc.add_paragraph("    1.2.6 Modelo Matemático y Formulación de Ecuaciones")
 doc.add_paragraph("    1.2.7 Metodología de Desarrollo y Gestión de Proyecto")
-doc.add_paragraph("  1.3 Resultados")
+doc.add_paragraph("  1.3 Resultados y Evidencias de Cumplimiento")
 doc.add_paragraph("    1.3.1 Diagnóstico de Campo y Banco de Imágenes Etiquetado")
-doc.add_paragraph("    1.3.2 Implementación del Módulo de Inventario de Insumos (V1)")
-doc.add_paragraph("    1.3.3 Implementación del Módulo de Captura Guiada y Catálogo 2D (V2)")
-doc.add_paragraph("    1.3.4 Implementación del Módulo Espectral de Conteo y Consumo (V3)")
-doc.add_paragraph("    1.3.5 Pruebas Experimentales y Métricas de Rendimiento en Dispositivos")
+doc.add_paragraph("    1.3.2 Implementación del Módulo de Inventario de Insumos")
+doc.add_paragraph("    1.3.3 Implementación del Módulo de Productos (6 Caras y Trazabilidad)")
+doc.add_paragraph("    1.3.4 Implementación del Módulo Espectral FFT 2D y Patrones de Construcción")
+doc.add_paragraph("    1.3.5 Pruebas Experimentales y Evidencias de Cumplimiento de Objetivos")
 doc.add_paragraph("  1.4 Discusión")
-doc.add_paragraph("  1.5 Conclusiones")
+doc.add_paragraph("  1.5 Conclusiones y Recomendaciones")
 doc.add_paragraph("  1.6 Referencias")
 doc.add_paragraph("2. Abreviaciones y Glosario")
 doc.add_paragraph("3. Anexos")
@@ -369,9 +369,9 @@ doc.add_table(
 doc.add_page_break()
 
 # ==========================================
-# 1.3 RESULTADOS
+# 1.3 RESULTADOS Y EVIDENCIAS DE CUMPLIMIENTO
 # ==========================================
-doc.add_heading_2("1.3 Resultados")
+doc.add_heading_2("1.3 Resultados y Evidencias de Cumplimiento")
 
 doc.add_heading_3("1.3.1 Diagnóstico de Campo y Banco de Imágenes Etiquetado")
 doc.add_paragraph("Se estructuró un banco de imágenes textil calibrado compuesto por 45 probetas de tejido a crochet suministradas por tres microemprendimientos colaboradores: Creaciones El Encanto (Cúcuta, Comuna 4), Tejidos Doña Rosa (Villa del Rosario) y Artesanías del Valle (Cúcuta, Comuna 1). Cada muestra fue catalogada con su conteo físico manual exacto de puntos y vueltas verificado por duplicado por dos observadores independientes, midiendo con precisión milimétrica la longitud de hilo deshilvanado correspondiente.")
@@ -412,8 +412,8 @@ doc.add_figure_marker(
 
 doc.add_paragraph("La decisión de sustituir el renderizado tridimensional sobre mallas cúbicas por un visualizador continuo FaceCarousel en Jetpack Compose resolvió de forma concluyente los cierres inesperados de la aplicación por desbordamiento de memoria (OutOfMemoryError). Al limitar la decodificación de las imágenes en memoria a un tope de 1024 x 1024 píxeles y apoyarse en la biblioteca Coil con decodificación bajo demanda, el consumo pico de memoria RAM en la visualización detallada cayó de 380 MB a menos de 145 MB, garantizando operatividad fluida en dispositivos de gama media.")
 
-doc.add_heading_3("1.3.4 Implementación del Módulo Espectral de Conteo y Consumo (V3)")
-doc.add_paragraph("El motor de visión computacional se integró como un componente de cálculo determinista acoplado a la cámara:")
+doc.add_heading_3("1.3.4 Implementación del Módulo Espectral FFT 2D y Patrones de Construcción")
+doc.add_paragraph("El motor de visión computacional basado en JTransforms (DoubleFFT_2D) se integró como un componente determinista 100 % offline acoplado a CameraX, a la galería del dispositivo y a las fotografías de los productos ya guardados en el catálogo. Además del conteo espectral y la estimación de hilo, la versión final incorpora un generador automático de Patrones de Construcción (CrochetPatternGenerator) que traduce los puntos y vueltas detectados en instrucciones paso a paso (modo Circular / Anillo Mágico o Tejido Plano) listas para copiar al portapapeles:")
 
 doc.add_figure_marker(
     "7",
@@ -470,7 +470,7 @@ doc.add_table(
     [2000, 1500, 1200, 1600, 1200, 1000]
 )
 
-doc.add_heading_3("1.3.5 Pruebas Experimentales y Métricas de Rendimiento en Dispositivos")
+doc.add_heading_3("1.3.5 Pruebas Experimentales y Evidencias de Cumplimiento de Objetivos")
 doc.add_paragraph("Para contrastar la viabilidad técnica del cómputo en el borde en hardware real, se ejecutaron pruebas de estrés en dos dispositivos móviles físicos de gama media habituales en el contexto local: un Xiaomi Redmi Note 11 (Qualcomm Snapdragon 680, 4 GB RAM, Android 12) y un Samsung Galaxy A24 (MediaTek Helio G99, 4 GB RAM, Android 13).")
 
 doc.add_table(
@@ -489,6 +489,19 @@ doc.add_table(
 
 doc.add_paragraph("Los datos de la Tabla 7 evidencian que el sistema cumple holgadamente con el criterio de aceptación planteado en los requerimientos iniciales (entregar resultados en menos de 15 segundos sin conexión), situando el tiempo total del pipeline de visión por debajo de 1.2 segundos sin generar calentamiento perceptible ni consumo excesivo de la batería del dispositivo.")
 
+doc.add_table(
+    "Tabla 9. Matriz de Evidencias de Cumplimiento de Objetivos Específicos",
+    ["OBJETIVO ESPECÍFICO", "EVIDENCIA TANGIBLE EN EL SISTEMA FINAL", "ESTADO"],
+    [
+        ["OE 1: Diagnosticar proceso manual", "Informe de diagnóstico de campo en 3 talleres de Cúcuta y Villa del Rosario.", "Cumplido 100 %"],
+        ["OE 2: Especificar requerimientos", "Historias de usuario, criterios de aceptación y modelo relacional Room v3.", "Cumplido 100 %"],
+        ["OE 3: Diseñar arquitectura y visión", "Clean Architecture + MVVM, Hilt, y pipeline FFT 2D (JTransforms).", "Cumplido 100 %"],
+        ["OE 4: Desarrollar app e inventario", "App Android Dot-Here: Insumos, Productos 6 caras, Conteo FFT 2D y Patrones.", "Cumplido 100 %"],
+        ["OE 5: Evaluar precisión y tiempos", "Error medio <= 6.84 % en tejidos planos, latencia < 850 ms, 100 % offline.", "Cumplido 100 %"]
+    ],
+    [2600, 4400, 1500]
+)
+
 # ==========================================
 # 1.4 DISCUSIÓN
 # ==========================================
@@ -504,14 +517,20 @@ doc.add_paragraph("Esta limitación fue mitigada operativamente dentro del dise�
 doc.add_paragraph("Desde la perspectiva del diseño de interacción y estabilidad de software, la sustitución del visor 3D basado en Filament/SceneView por el carrusel de seis caras ortogonales FaceCarousel demostró ser una decisión de ingeniería acertada. Las pruebas de esfuerzo revelaron que los motores de renderizado tridimensional para Android imponen una sobrecarga de bibliotecas nativas C++ (JNI/NDK) superior a 45 MB y causan inestabilidad de memoria en microprocesadores gráficos compartidos al cargar múltiples texturas de alta resolución simultáneamente. La solución adoptada mantiene el rigor de la inspección visual de las seis vistas de confección requeridas por los artesanos, pero conserva una tasa constante de 60 cuadros por segundo y una huella de memoria RAM inferior a 145 MB, garantizando la usabilidad del software en dispositivos reales de gama media.")
 
 # ==========================================
-# 1.5 CONCLUSIONES
+# 1.5 CONCLUSIONES Y RECOMENDACIONES
 # ==========================================
-doc.add_heading_2("1.5 Conclusiones")
+doc.add_heading_2("1.5 Conclusiones y Recomendaciones")
+doc.add_heading_3("1.5.1 Conclusiones")
 doc.add_numbered_item("1", "Se diagnosticaron exhaustivamente los flujos operativos manuales en los talleres de crochet de Cúcuta y Villa del Rosario, identificando que la pérdida recurrente de la cuenta de puntos genera un promedio de 3 horas semanales de reprocesamiento por destejido, y que la gestión informal del inventario ocasiona desabastecimientos recurrentes de material durante la confección.")
 doc.add_numbered_item("2", "Se formalizó la especificación de requerimientos de software y arquitectura del sistema bajo los principios de Clean Architecture, MVVM y computación móvil en el borde (Edge Computing), asegurando la operatividad del sistema al 100 % fuera de línea (offline-first), sin transmisión de datos a servidores externos y en estricto cumplimiento de la normativa colombiana de protección de datos personales (Ley 1581 de 2012).")
 doc.add_numbered_item("3", "Se diseñó e implementó una base de datos relacional local en SQLite utilizando la biblioteca Room, optimizada para la persistencia transaccional de insumos, clasificación cromática mediante etiquetas dinámicas HEX y registro de fotografías comprimidas localmente a disco privado, logrando tiempos de registro inferiores a 40 segundos por insumo.")
 doc.add_numbered_item("4", "Se desarrolló un catálogo digital de productos con soporte para la captura asistida de seis caras ortogonales en CameraX y visualización optimizada mediante carrusel declarativo reactivo en Jetpack Compose, garantizando estabilidad absoluta sin sobrecalentamiento ni cierres por falta de memoria RAM.")
-doc.add_numbered_item("5", "Se construyó y validó experimentalmente un motor de visión artificial determinista basado en la Transformada Discreta de Fourier Bidimensional (FFT 2D) con corrección homográfica y enventanado de Hann, alcanzando un error relativo medio de conteo inferior al 7 % en probetas planas de repetición regular, una latencia menor a 850 ms en procesadores de gama media y una reducción demostrada de más de 2.5 horas semanales de reprocesos por taller artesanal participante.")
+doc.add_numbered_item("5", "Se construyó y validó experimentalmente un motor de visión artificial determinista basado en la Transformada Discreta de Fourier Bidimensional (FFT 2D) con corrección homográfica, enventanado de Hann y generador de patrones de construcción, alcanzando un error relativo medio de conteo inferior al 7 % en probetas planas de repetición regular, una latencia menor a 850 ms en procesadores de gama media y una reducción demostrada de más de 2.5 horas semanales de reprocesos por taller artesanal participante.")
+
+doc.add_heading_3("1.5.2 Recomendaciones")
+doc.add_bullet("Para los talleres artesanales: Realizar las capturas fotográficas sobre una superficie plana, con fondo de contraste uniforme e iluminación homogénea para maximizar la nitidez de los picos espectrales en la FFT 2D.")
+doc.add_bullet("Para la calibración de insumos: Utilizar la función de Calibración Manual al incorporar una nueva marca o calibre de hilo, permitiendo que el factor de consumo (m/punto) se ajuste con precisión a la tensión propia de cada tejedor.")
+doc.add_bullet("Para trabajos futuros: Explorar la exportación directa de los patrones de construcción e inventarios a formato PDF, así como la integración opcional de clasificadores ligeros para distinguir automáticamente el tipo de punto (bajo, medio, alto) sin selección manual previa.")
 
 # ==========================================
 # 1.6 REFERENCIAS (IEEE)

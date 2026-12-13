@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Label
-import androidx.compose.material.icons.filled.Analytics
 import androidx.compose.material.icons.filled.CenterFocusStrong
 import androidx.compose.material.icons.filled.Inventory2
 import androidx.compose.material.icons.filled.ViewInAr
@@ -21,7 +20,6 @@ import com.crochet.app.ui.inventory.MaterialListScreen
 import com.crochet.app.ui.products.ProductListScreen
 import com.crochet.app.ui.products.ProductViewModel
 import com.crochet.app.ui.tags.TagManagerDialog
-import com.crochet.app.ui.vision.EvaluationToolScreen
 import com.crochet.app.ui.vision.StitchCaptureScreen
 import com.crochet.app.ui.vision.VisionViewModel
 
@@ -58,8 +56,7 @@ fun MainDashboardScreen(
     val topBarTitle = when (selectedTabIndex) {
         0 -> "Insumos"
         1 -> "Productos"
-        2 -> "Contar Puntos (IA)"
-        else -> "Validación de Precisión"
+        else -> "Contar Puntos (IA)"
     }
 
     Scaffold(
@@ -107,12 +104,6 @@ fun MainDashboardScreen(
                     icon = { Icon(imageVector = Icons.Default.CenterFocusStrong, contentDescription = "Contar Puntos (IA)") },
                     label = { Text("Contar (IA)", maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 )
-                NavigationBarItem(
-                    selected = selectedTabIndex == 3,
-                    onClick = { selectedTabIndex = 3 },
-                    icon = { Icon(imageVector = Icons.Default.Analytics, contentDescription = "Validación de Precisión") },
-                    label = { Text("Validación", maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                )
             }
         }
     ) { paddingValues ->
@@ -140,12 +131,6 @@ fun MainDashboardScreen(
                     StitchCaptureScreen(
                         viewModel = visionViewModel,
                         onNavigateToResult = onNavigateToStitchAnalysisResult,
-                        showTopBar = false
-                    )
-                }
-                3 -> {
-                    EvaluationToolScreen(
-                        viewModel = visionViewModel,
                         showTopBar = false
                     )
                 }

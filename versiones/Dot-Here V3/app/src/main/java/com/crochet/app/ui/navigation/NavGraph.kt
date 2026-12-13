@@ -16,7 +16,6 @@ import com.crochet.app.ui.products.ProductDetail3DScreen
 import com.crochet.app.ui.products.ProductFormScreen
 import com.crochet.app.ui.products.ProductListScreen
 import com.crochet.app.ui.products.ProductViewModel
-import com.crochet.app.ui.vision.EvaluationToolScreen
 import com.crochet.app.ui.vision.StitchAnalysisResultScreen
 import com.crochet.app.ui.vision.StitchCaptureScreen
 import com.crochet.app.ui.vision.VisionViewModel
@@ -228,14 +227,6 @@ fun NavGraph(
         composable(route = Screen.StitchAnalysisResult.route) {
             val viewModel: VisionViewModel = hiltViewModel()
             StitchAnalysisResultScreen(
-                viewModel = viewModel,
-                onNavigateBack = { navController.popBackStack() }
-            )
-        }
-
-        composable(route = Screen.EvaluationTool.route) {
-            val viewModel: VisionViewModel = hiltViewModel()
-            EvaluationToolScreen(
                 viewModel = viewModel,
                 onNavigateBack = { navController.popBackStack() }
             )
