@@ -5,3 +5,10 @@ Nombre de los integrantes:
 - PEDRO JOSE ESQUEA OSORIO 
 
 Producto final:
+- Dot-Here.apk
+
+Pasos de instalación:
+- Abrir archivo Dot-Here.apk 
+- Presiona instalar 
+- Dar a analizar app en Play Protect 
+- Dar a abrir
